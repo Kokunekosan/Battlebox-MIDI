@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — controller panel
+
+- Four controller-inspired panels with clickable one-piece pads; triangle has a vertical bar.
+- Selectable pulse widths, short metallic noise, and per-channel pitch offsets.
+- Start mutes, A/B adjust channel volume, and Select resets channel sound adjustments.
+- Preserves older saved mixer settings and starts older sessions with their original sound.
+
 ## 0.1.0 — first public build
 
 - Four monophonic voices in one VST3 instrument: two pulses, triangle and noise.

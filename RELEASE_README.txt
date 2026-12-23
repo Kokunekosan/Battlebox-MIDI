@@ -1,4 +1,4 @@
-BATTLEBOX CHIP 0.1.0 - Windows x86-64 VST3
+BATTLEBOX CHIP 0.2.0 - Windows x86-64 VST3
 
 INSTALL
 Copy the entire "Battlebox Chip.vst3" folder, including its Contents folder, to a location your host scans for VST3 plugins. Common Windows locations are:
@@ -12,7 +12,7 @@ CONNECT
 Connect your MIDI source to the instrument and its stereo audio outputs to your mixer. MIDI channels: 1 = pulse 1, 2 = pulse 2, 3 = triangle, 10 = noise. Each voice is monophonic.
 
 CONTROLS
-The round buttons set voice and master levels; Mute switches individual voices off. The red square shows MIDI note activity. The ridged slide switch selects the US or Japanese-inspired appearance.
+Each voice has its own controller: START mutes, SELECT resets that voice's sound adjustments, and B/A lower or raise its volume. Experiment with the unlabelled pads to shape the sound. The triangle has a vertical-only pad. The red square shows MIDI note activity; the ridged switch selects the US or Japanese-inspired appearance.
 
 This is an unsigned early build. It does not require FamiStudio, Surge XT, NES XT, or Python. The sample/DPCM fifth voice is not yet implemented.
 
