@@ -8,13 +8,13 @@ FetchContent_Declare(JUCE
     GIT_SHALLOW FALSE)
 FetchContent_MakeAvailable(JUCE)
 
-juce_add_plugin(BattleboxChip COMPANY_NAME "Battlebox" PLUGIN_MANUFACTURER_CODE BtBx PLUGIN_CODE Bc01 FORMATS VST3 PRODUCT_NAME "Battlebox Chip" IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE NEEDS_MIDI_OUTPUT FALSE COPY_PLUGIN_AFTER_BUILD FALSE)
+juce_add_plugin(BattleboxChip COMPANY_NAME "Battlebox" PLUGIN_MANUFACTURER_CODE BtBx PLUGIN_CODE Bc01 FORMATS VST3 AU PRODUCT_NAME "Battlebox Chip" IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE NEEDS_MIDI_OUTPUT FALSE COPY_PLUGIN_AFTER_BUILD FALSE)
 target_sources(BattleboxChip PRIVATE src/Plugin.cpp)
 target_compile_features(BattleboxChip PRIVATE cxx_std_17)
 target_compile_definitions(BattleboxChip PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(BattleboxChip PRIVATE juce::juce_audio_utils juce::juce_audio_processors)
 
-juce_add_console_app(BattleboxChipTest PRODUCT_NAME "Battlebox Chip Test")
+add_executable(BattleboxChipTest)
 target_sources(BattleboxChipTest PRIVATE tests/test_plugin.cpp)
 target_compile_features(BattleboxChipTest PRIVATE cxx_std_17)
 target_compile_definitions(BattleboxChipTest PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
