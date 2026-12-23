@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Add a macOS Audio Unit build target and remove duplicate test-build macro definitions, based on [mfisher31's Audio Unit branch](https://github.com/mfisher31/Battlebox-MIDI/tree/audiounit). The macOS build has not yet been verified by this project.
+- Add a macOS Audio Unit build target and remove duplicate test-build macro definitions, based on [mfisher31's Audio Unit branch](https://github.com/mfisher31/Battlebox-MIDI/tree/audiounit). The fork's author tested it on their Mac, as reported to us; our integrated changes have not been independently tested on macOS.
 
 ## 0.2.0 — controller panel
 

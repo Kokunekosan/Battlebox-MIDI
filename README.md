@@ -62,7 +62,7 @@ cmake --build build --config Release --target BattleboxChipTest --parallel
 
 The built bundle is in `build/BattleboxChip_artefacts/Release/VST3/`. The test exercises the four MIDI voices, sound modes, pad and button controls, mute behavior, state restoration and editor creation; it also renders panel screenshots in the current directory. A host listening test is still useful when changing audio or UI code.
 
-On macOS, the source also configures an Audio Unit target alongside VST3, thanks to [mfisher31's fork](https://github.com/mfisher31/Battlebox-MIDI/tree/audiounit). With Xcode's command-line tools and CMake installed, configure with `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`, then build `BattleboxChip_AU` or `BattleboxChip_VST3`. We have not verified these macOS builds or provided signed/notarized Mac binaries.
+On macOS, the source also configures an Audio Unit target alongside VST3, thanks to [mfisher31's fork](https://github.com/mfisher31/Battlebox-MIDI/tree/audiounit). The fork's author tested it on their Mac, as reported to us; we have not independently tested our integrated changes on macOS. With Xcode's command-line tools and CMake installed, configure with `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`, then build `BattleboxChip_AU` or `BattleboxChip_VST3`. We do not currently provide signed/notarized Mac binaries.
 
 ## License and acknowledgments
 
