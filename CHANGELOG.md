@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add a macOS Audio Unit build target and remove duplicate test-build macro definitions, based on [mfisher31's Audio Unit branch](https://github.com/mfisher31/Battlebox-MIDI/tree/audiounit). The macOS build has not yet been verified by this project.
+
 ## 0.2.0 — controller panel
 
 - Four controller-inspired panels with clickable one-piece pads; triangle has a vertical bar.

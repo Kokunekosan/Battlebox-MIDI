@@ -57,10 +57,12 @@ Requirements: Git, CMake 3.22 or newer, Visual Studio 2022 with the Desktop C++ 
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release --target BattleboxChip_VST3 --parallel
 cmake --build build --config Release --target BattleboxChipTest --parallel
-.\build\BattleboxChipTest_artefacts\Release\BattleboxChipTest.exe
+.\build\Release\BattleboxChipTest.exe
 ```
 
 The built bundle is in `build/BattleboxChip_artefacts/Release/VST3/`. The test exercises the four MIDI voices, sound modes, pad and button controls, mute behavior, state restoration and editor creation; it also renders panel screenshots in the current directory. A host listening test is still useful when changing audio or UI code.
+
+On macOS, the source also configures an Audio Unit target alongside VST3, thanks to [mfisher31's fork](https://github.com/mfisher31/Battlebox-MIDI/tree/audiounit). With Xcode's command-line tools and CMake installed, configure with `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release`, then build `BattleboxChip_AU` or `BattleboxChip_VST3`. We have not verified these macOS builds or provided signed/notarized Mac binaries.
 
 ## License and acknowledgments
 

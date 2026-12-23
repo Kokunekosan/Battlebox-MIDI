@@ -1,6 +1,8 @@
 ﻿#include <juce_audio_utils/juce_audio_utils.h>
 #include <cmath>
 #include <array>
+#include <atomic>
+#include <functional>
 
 class Chip final : public juce::AudioProcessor {
  struct Voice { int note=-1; double phase=0, bend=0, age=0; int noise=0; float velocity=0, volume=1, expression=1; };

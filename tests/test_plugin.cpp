@@ -1,6 +1,9 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <iostream>
+#include <algorithm>
+#include <cmath>
 #include <memory>
+#include <vector>
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter();
 int main(){
  std::cerr<<"init\n";
