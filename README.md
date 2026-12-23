@@ -14,7 +14,7 @@ Our experiments were inspired by [FamiStudio](https://famistudio.org/), a NES/Fa
 
 ## Download and install
 
-The current package is **Windows x86-64 / VST3**. The included instrument has been tried in [Element](https://kushview.net/element/); other VST3 hosts may also work, but have not yet been verified.
+The current package is **Windows x86-64 / VST3**. An earlier build was tried in [Element](https://kushview.net/element/). This packaged revision has passed automated checks but has not yet been retested in Element; other VST3 hosts have not yet been verified.
 
 1. Download [`Battlebox-Chip-0.1.0-Windows-x64.zip`](dist/Battlebox-Chip-0.1.0-Windows-x64.zip) and extract it.
 2. Copy the **entire `Battlebox Chip.vst3` folder**, including its `Contents` folder, to a VST3 directory your host scans. On Windows, a common system-wide location is `C:\Program Files\Common Files\VST3` (Windows may ask for administrator permission); a custom scan folder also works.
@@ -57,3 +57,4 @@ The built bundle is in `build/BattleboxChip_artefacts/Release/VST3/`. The test e
 Battlebox MIDI is free software under the [GNU Affero General Public License v3.0](LICENSE). It is built using [JUCE 8](https://juce.com/), available under AGPLv3 or a separate commercial license; the distributed build uses the AGPL route. JUCE and its bundled components have their own notices, including the VST3 SDK; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Battlebox is an independent project and is not affiliated with or endorsed by Nintendo, FamiStudio, the NES XT creator, or the Surge XT project.
+
