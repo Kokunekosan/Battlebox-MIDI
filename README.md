@@ -16,9 +16,13 @@ Our experiments were inspired by [FamiStudio](https://famistudio.org/), a NES/Fa
 
 The current package is **Windows x86-64 / VST3**. An earlier build was tried in [Element](https://kushview.net/element/). This packaged revision has passed automated checks but has not yet been retested in Element; other VST3 hosts have not yet been verified.
 
-1. Download [`Battlebox-Chip-0.1.0-Windows-x64.zip`](dist/Battlebox-Chip-0.1.0-Windows-x64.zip) and extract it.
-2. Copy the **entire `Battlebox Chip.vst3` folder**, including its `Contents` folder, to a VST3 directory your host scans. On Windows, a common system-wide location is `C:\Program Files\Common Files\VST3` (Windows may ask for administrator permission); a custom scan folder also works.
-3. Restart or rescan plugins in your host and add **Battlebox Chip** as an instrument. Connect a MIDI input to it and its stereo audio output to your mixer or audio output.
+1. Download the [Windows plugin ZIP](https://github.com/Kokunekosan/Battlebox-MIDI/raw/refs/heads/main/dist/Battlebox-Chip-0.1.0-Windows-x64.zip) and extract it. Do not use GitHub's **Code → Download ZIP** for this step: that downloads the repository source. If you already downloaded the source ZIP, the plugin ZIP is inside its `dist` folder; extract that ZIP as well.
+2. Copy the **entire `Battlebox Chip.vst3` folder**, including its `Contents` folder, into a folder your host scans for **VST3** plugins. Two common Windows choices are:
+   - `%LOCALAPPDATA%\Programs\Common\VST3` (per-user; no administrator permission needed, if your host scans it).
+   - `C:\Program Files\Common Files\VST3` (system-wide; Windows may ask for administrator permission).
+
+   Do not assume `C:\Program Files\VSTPlugins` is a VST3 scan location: some hosts use it only for older VST2 plugins. If you use a custom location, add it to the host's **VST3** scan paths.
+3. Restart or rescan plugins in your host and add **Battlebox Chip** as an instrument. Connect a MIDI input to it and its stereo audio output to your mixer or audio output. In Element, check the Plugin Manager and run a VST3 scan.
 
 This early build is unsigned. If replacing an older build, close the host first and replace the whole `.vst3` folder; do not keep two copies of the same plugin in scanned folders.
 
