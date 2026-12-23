@@ -2,6 +2,10 @@
 
 **Battlebox Chip** is a four-voice, NES-inspired VST3 instrument. Send it one MIDI connection and it renders both pulse voices, triangle and noise together: no DAW full of separate synth instances required.
 
+The Element patch bay before and after: four MIDI voices, one instrument.
+
+![An Element patch bay with multiple synths, followed by the same setup simplified to one Battlebox Chip instrument](assets/patch-bay-before-after.gif)
+
 ![Battlebox Chip in its US color scheme](assets/battlebox-panel-us.png)
 
 ![Battlebox Chip in its Japanese color scheme](assets/battlebox-panel-jp.png)
