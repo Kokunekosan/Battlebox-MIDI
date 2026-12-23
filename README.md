@@ -1,2 +1,59 @@
-# Battlebox-MIDI
-A VST3 synth plugin for Element (or possibly other DAW/MIDI renderers) that emulates the Chiptune sound of an early Famicom/NES without requiring multiple discreet synths.
+# Battlebox MIDI
+
+**Battlebox Chip** is a four-voice, NES-inspired VST3 instrument. Send it one MIDI connection and it renders both pulse voices, triangle and noise together: no DAW full of separate synth instances required.
+
+![Battlebox Chip in its US color scheme](assets/battlebox-panel-us.png)
+
+![Battlebox Chip in its Japanese color scheme](assets/battlebox-panel-jp.png)
+
+## Why we built it
+
+Battlebox started as a soundtrack problem for a retro-style, hands-free **BattleTech Pokémon** project: little mech pilots fight, the odds are grim, and the action needs a soundtrack with the character of an NES. We wanted Battlebox Audio to preview that music, the eventual game to have its own renderer, and an Element setup to play the same four parts without wiring up a separate synthesizer for every voice.
+
+Our experiments were inspired by [FamiStudio](https://famistudio.org/), a NES/Famicom music editor, and [NES XT by lydoel](https://lydoel.gumroad.com/l/nes), a set of NES-inspired patches for [Surge XT](https://surge-synthesizer.github.io/). They helped us explore the sounds and workflow; Battlebox Chip is its own instrument and does not require FamiStudio, Surge XT, or NES XT to run.
+
+## Download and install
+
+The current package is **Windows x86-64 / VST3**. The included instrument has been tried in [Element](https://kushview.net/element/); other VST3 hosts may also work, but have not yet been verified.
+
+1. Download [`Battlebox-Chip-0.1.0-Windows-x64.zip`](dist/Battlebox-Chip-0.1.0-Windows-x64.zip) and extract it.
+2. Copy the **entire `Battlebox Chip.vst3` folder**, including its `Contents` folder, to a VST3 directory your host scans. On Windows, a common system-wide location is `C:\Program Files\Common Files\VST3` (Windows may ask for administrator permission); a custom scan folder also works.
+3. Restart or rescan plugins in your host and add **Battlebox Chip** as an instrument. Connect a MIDI input to it and its stereo audio output to your mixer or audio output.
+
+This early build is unsigned. If replacing an older build, close the host first and replace the whole `.vst3` folder; do not keep two copies of the same plugin in scanned folders.
+
+## Wiring and controls
+
+One MIDI connection carries all four parts. Set the MIDI source and any intervening router to pass these channels:
+
+| MIDI channel | Voice |
+| --- | --- |
+| 1 | Pulse 1: 25% duty cycle |
+| 2 | Pulse 2: 50% duty cycle |
+| 3 | Triangle |
+| 10 | Noise / percussion |
+
+Each voice is monophonic: a new note on that channel replaces the current one. Noise notes select one of 16 repeating noise periods, using the Battlebox mapping. The renderer responds to note on/off, pitch bend (±2 semitones), CC7 volume, CC11 expression, and all-sound-off/all-notes-off on these channels. Noise pitch bend moves between discrete noise periods.
+
+On the panel, **− / +** adjust each channel or the master in 5% steps. **Mute** silences that channel without discarding its MIDI input; the red square lights when notes are active or received. The ridged switch and the labels choose the US/NES or JP/Famicom-inspired color scheme. Mixer, mute and appearance settings are stored in the host's plugin state.
+
+Battlebox Chip is an NES-*inspired* synth, not a cycle-accurate hardware emulator. The fifth DPCM/sample channel is not included yet. It is an instrument, not a MIDI file player: your host or an external MIDI source supplies the notes.
+
+## Build from source
+
+Requirements: Git, CMake 3.22 or newer, Visual Studio 2022 with the Desktop C++ workload and a Windows SDK. CMake fetches the pinned JUCE 8.0.8 commit on the first configure. To use an existing copy of that exact JUCE checkout, add `-DFETCHCONTENT_SOURCE_DIR_JUCE="path/to/JUCE"` to the configure command.
+
+```powershell
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+cmake --build build --config Release --target BattleboxChip_VST3 --parallel
+cmake --build build --config Release --target BattleboxChipTest --parallel
+.\build\BattleboxChipTest_artefacts\Release\BattleboxChipTest.exe
+```
+
+The built bundle is in `build/BattleboxChip_artefacts/Release/VST3/`. The test exercises four MIDI voices, mute behavior, state restoration and editor creation; it also renders panel screenshots in the current directory. A host listening test is still useful when changing audio or UI code.
+
+## License and acknowledgments
+
+Battlebox MIDI is free software under the [GNU Affero General Public License v3.0](LICENSE). It is built using [JUCE 8](https://juce.com/), available under AGPLv3 or a separate commercial license; the distributed build uses the AGPL route. JUCE and its bundled components have their own notices, including the VST3 SDK; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Battlebox is an independent project and is not affiliated with or endorsed by Nintendo, FamiStudio, the NES XT creator, or the Surge XT project.
