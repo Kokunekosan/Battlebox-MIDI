@@ -18,7 +18,7 @@ Our experiments were inspired by [FamiStudio](https://famistudio.org/), a NES/Fa
 
 ## Download and install
 
-The current package is **Windows x86-64 / VST3**. An earlier build was tried in [Element](https://kushview.net/element/). This packaged revision has passed automated checks but has not yet been retested in Element; other VST3 hosts have not yet been verified.
+The current package is **Windows x86-64 / VST3**. This revision has been tested successfully in [Element](https://kushview.net/element/); other VST3 hosts may also work, but have not yet been verified.
 
 1. Download the [Windows plugin ZIP](https://github.com/Kokunekosan/Battlebox-MIDI/raw/refs/heads/main/dist/Battlebox-Chip-0.1.0-Windows-x64.zip) and extract it. Do not use GitHub's **Code → Download ZIP** for this step: that downloads the repository source. If you already downloaded the source ZIP, the plugin ZIP is inside its `dist` folder; extract that ZIP as well.
 2. Copy the **entire `Battlebox Chip.vst3` folder**, including its `Contents` folder, into a folder your host scans for **VST3** plugins. Two common Windows choices are:
